@@ -30,8 +30,6 @@ public class AllLoansServlet extends HttpServlet {
             out.println("<h3>All Loans</h3>");
             printLoanTable(out, list);
         }
-
-        printBackButton(out);
     }
 
     private void printLoanTable(PrintWriter out, List<LoanDTO> list) {
@@ -50,13 +48,5 @@ public class AllLoansServlet extends HttpServlet {
             out.println("</tr>");
         }
         out.println("</table>");
-    }
-
-    private void printBackButton(PrintWriter out) {
-        out.println("<hr>");
-        out.println("<form action='NavServlet' method='post'>");
-        out.println("<input type='hidden' name='page' value='admin'>");
-        out.println("<input type='submit' value='Back to Admin Menu'>");
-        out.println("</form>");
     }
 }

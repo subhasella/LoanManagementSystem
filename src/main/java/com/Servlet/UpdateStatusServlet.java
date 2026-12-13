@@ -67,7 +67,6 @@ public class UpdateStatusServlet extends HttpServlet {
             out.println("</form>");
         }
 
-        printBackButton(out);
     }
 
     private boolean isWholeNumber(String s) {
@@ -100,11 +99,4 @@ public class UpdateStatusServlet extends HttpServlet {
         out.println("</table>");
     }
 
-    private void printBackButton(PrintWriter out) {
-        out.println("<hr>");
-        out.println("<form action='NavServlet' method='post'>");
-        out.println("<input type='hidden' name='page' value='admin'>");
-        out.println("<input type='submit' value='Back to Admin Menu'>");
-        out.println("</form>");
-    }
 }

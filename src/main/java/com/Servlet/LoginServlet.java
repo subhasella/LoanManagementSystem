@@ -40,7 +40,6 @@ public class LoginServlet extends HttpServlet {
             RequestDispatcher rd = request.getRequestDispatcher("login.html");
             rd.include(request, response);
         } else if (user.getEmail().equalsIgnoreCase(UserDAO.ADMIN_EMAIL)) {
-            out.println("<h2>Welcome Admin " + user.getName() + "</h2>");
             RequestDispatcher rd = request.getRequestDispatcher("admin.html");
             rd.include(request, response);
         } else {

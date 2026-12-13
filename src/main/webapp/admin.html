@@ -1,42 +1,134 @@
-<form action="DashboardServlet" method="post">
-    <input type="submit" value="Dashboard">
-</form>
+<link rel="stylesheet" href="styles.css">
 
-<form action="AllLoansServlet" method="post">
-    <input type="submit" value="All Loans">
-</form>
+<div class="admin-shell">
+    <aside class="admin-sidebar">
+        <a class="brand" href="#" aria-label="Loan Management System home">
+            <span class="brand-mark">L</span>
+            <span>
+                <strong>LoanDesk</strong>
+                <small>Administration</small>
+            </span>
+        </a>
 
-<form action="FilterLoansServlet" method="post">
-    <input type="submit" value="Filter Loans by Status">
-</form>
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="admin-nav" aria-label="Admin navigation">
+            <button type="button" class="active" data-action="DashboardServlet" data-title="Dashboard">
+                <span class="nav-mark">01</span>Dashboard
+            </button>
+            <button type="button" data-action="AllLoansServlet" data-title="All Loans">
+                <span class="nav-mark">02</span>All Loans
+            </button>
+            <button type="button" data-action="FilterLoansServlet" data-title="Filter Loans">
+                <span class="nav-mark">03</span>Filter Loans
+            </button>
+            <button type="button" data-action="SearchLoanServlet" data-title="Search Loan">
+                <span class="nav-mark">04</span>Search Loan
+            </button>
+            <button type="button" data-action="UpdateStatusServlet" data-title="Review Applications">
+                <span class="nav-mark">05</span>Approve / Reject
+            </button>
+            <button type="button" data-action="CustomerListServlet" data-title="Customers">
+                <span class="nav-mark">06</span>Customer List
+            </button>
+            <button type="button" data-action="SearchCustomerServlet" data-title="Search Customer">
+                <span class="nav-mark">07</span>Search Customer
+            </button>
+            <button type="button" data-action="CustomerLoansServlet" data-title="Customer Loans">
+                <span class="nav-mark">08</span>Customer Loans
+            </button>
+            <button type="button" data-action="DeleteCustomerServlet" data-title="Delete Customer">
+                <span class="nav-mark">09</span>Delete Customer
+            </button>
+        </nav>
 
-<form action="SearchLoanServlet" method="post">
-    <input type="submit" value="Search Loan by ID">
-</form>
+        <a class="logout-link" href="login.html">
+            <span class="nav-mark">OUT</span>Log out
+        </a>
+    </aside>
 
-<form action="UpdateStatusServlet" method="post">
-    <input type="submit" value="Approve / Reject Loan">
-</form>
+    <main class="admin-main">
+        <header class="admin-header">
+            <div>
+                <p class="header-eyebrow">LOAN MANAGEMENT SYSTEM</p>
+                <h1 id="panel-title">Dashboard</h1>
+            </div>
+            <div class="admin-badge"><span></span>Administrator</div>
+        </header>
 
-<form action="CustomerListServlet" method="post">
-    <input type="submit" value="Customer List">
-</form>
+        <section id="admin-content" class="admin-content" aria-live="polite" aria-busy="true">
+            <p class="loading-message">Loading dashboard...</p>
+        </section>
+    </main>
+</div>
 
-<form action="SearchCustomerServlet" method="post">
-    <input type="submit" value="Search Customer">
-</form>
+<script>
+    (function () {
+        var content = document.getElementById("admin-content");
+        var panelTitle = document.getElementById("panel-title");
+        var navButtons = document.querySelectorAll(".admin-nav button[data-action]");
 
-<form action="CustomerLoansServlet" method="post">
-    <input type="submit" value="Loans of a Customer">
-</form>
+        function setLoading(isLoading) {
+            content.setAttribute("aria-busy", String(isLoading));
+            if (isLoading) {
+                content.innerHTML = "<p class='loading-message'>Loading...</p>";
+            }
+        }
 
-<form action="DeleteCustomerServlet" method="post">
-    <input type="submit" value="Delete Customer">
-</form>
+        async function loadPanel(action, params, title, activeButton) {
+            panelTitle.textContent = title;
+            navButtons.forEach(function (button) {
+                var active = button === activeButton;
+                button.classList.toggle("active", active);
+                if (active) {
+                    button.setAttribute("aria-current", "page");
+                } else {
+                    button.removeAttribute("aria-current");
+                }
+            });
 
-<hr>
+            setLoading(true);
+            try {
+                var response = await fetch(action, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+                    },
+                    body: params.toString()
+                });
+                var html = await response.text();
+                if (!response.ok) {
+                    throw new Error("Request failed with status " + response.status);
+                }
+                content.innerHTML = html;
+                content.setAttribute("aria-busy", "false");
+            } catch (error) {
+                console.error("Could not load admin panel:", error);
+                content.innerHTML = "<p class='panel-error'>Unable to load this section. Please try again.</p>";
+                content.setAttribute("aria-busy", "false");
+            }
+        }
 
-<form action="NavServlet" method="post">
-    <input type="hidden" name="page" value="login">
-    <input type="submit" value="Logout">
-</form>
+        navButtons.forEach(function (button) {
+            button.addEventListener("click", function () {
+                loadPanel(button.dataset.action, new URLSearchParams(), button.dataset.title, button);
+            });
+        });
+
+        content.addEventListener("submit", function (event) {
+            var form = event.target;
+            if (!(form instanceof HTMLFormElement)) {
+                return;
+            }
+            event.preventDefault();
+
+            var params = new URLSearchParams();
+            new FormData(form).forEach(function (value, key) {
+                params.append(key, value);
+            });
+            loadPanel(form.action, params, panelTitle.textContent, document.querySelector(".admin-nav button.active"));
+        });
+
+        var dashboardButton = document.querySelector(".admin-nav button[data-action='DashboardServlet']");
+        loadPanel(dashboardButton.dataset.action, new URLSearchParams(), dashboardButton.dataset.title, dashboardButton);
+    }());
+</script>

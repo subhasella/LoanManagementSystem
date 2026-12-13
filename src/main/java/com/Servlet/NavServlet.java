@@ -27,7 +27,6 @@ public class NavServlet extends HttpServlet {
             RequestDispatcher rd = request.getRequestDispatcher("register.html");
             rd.include(request, response);
         } else if ("admin".equals(page)) {
-            out.println("<h2>Admin Menu</h2>");
             RequestDispatcher rd = request.getRequestDispatcher("admin.html");
             rd.include(request, response);
         } else if ("customer".equals(page)) {

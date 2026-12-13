@@ -48,7 +48,6 @@ public class SearchCustomerServlet extends HttpServlet {
             out.println("</form>");
         }
 
-        printBackButton(out);
     }
 
     private void printCustomerTable(PrintWriter out, List<UserDTO> list) {
@@ -62,13 +61,5 @@ public class SearchCustomerServlet extends HttpServlet {
             out.println("</tr>");
         }
         out.println("</table>");
-    }
-
-    private void printBackButton(PrintWriter out) {
-        out.println("<hr>");
-        out.println("<form action='NavServlet' method='post'>");
-        out.println("<input type='hidden' name='page' value='admin'>");
-        out.println("<input type='submit' value='Back to Admin Menu'>");
-        out.println("</form>");
     }
 }
