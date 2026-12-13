@@ -1,0 +1,45 @@
+<html>
+<head>
+<title>Register</title>
+</head>
+<body>
+
+<h2>Loan Management System</h2>
+
+<h3>Register</h3>
+<form action="RegisterServlet" method="post">
+    <table>
+        <tr>
+            <td>Name</td>
+            <td><input type="text" name="name"></td>
+            <td>Letters and spaces only</td>
+        </tr>
+        <tr>
+            <td>Email</td>
+            <td><input type="text" name="email"></td>
+            <td>Example: name@gmail.com</td>
+        </tr>
+        <tr>
+            <td>Password</td>
+            <td><input type="password" name="password"></td>
+            <td>Minimum 4 characters</td>
+        </tr>
+        <tr>
+            <td>Confirm Password</td>
+            <td><input type="password" name="confirm"></td>
+            <td>Same as password</td>
+        </tr>
+    </table>
+    <br>
+    <input type="submit" value="Register">
+</form>
+
+<hr>
+
+<form action="NavServlet" method="post">
+    <input type="hidden" name="page" value="login">
+    <input type="submit" value="Back to Login">
+</form>
+
+</body>
+</html>
