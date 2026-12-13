@@ -45,9 +45,9 @@ public class FilterLoansServlet extends HttpServlet {
             out.println("<form action='FilterLoansServlet' method='post'>");
             out.println("<input type='hidden' name='step' value='filter'>");
             out.println("Status: <select name='status'>");
-            out.println("<option value='Pending'>PENDING</option>");
-            out.println("<option value='Approved'>APPROVED</option>");
-            out.println("<option value='Rejected'>REJECTED</option>");
+            out.println("<option value='" + LoanDAO.PENDING + "'>Pending</option>");
+            out.println("<option value='" + LoanDAO.APPROVED + "'>Approved</option>");
+            out.println("<option value='" + LoanDAO.REJECTED + "'>Rejected</option>");
             out.println("</select>");
             out.println("<input type='submit' value='Show'>");
             out.println("</form>");
